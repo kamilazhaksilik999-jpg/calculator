@@ -416,9 +416,7 @@ public class CalculatorFrame extends JFrame {
         newInput = true;
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
-    //  ИСТОРИЯ
-    // ═════════════════════════════════════════════════════════════════════════
+    //ИСТОРИЯ
     private void refreshHistory() {
         historyListPanel.removeAll();
         List<HistoryEntry> entries = history.getEntries();
@@ -452,7 +450,7 @@ public class CalculatorFrame extends JFrame {
             item.add(exprLbl, BorderLayout.NORTH);
             item.add(resLbl,  BorderLayout.CENTER);
 
-            // нажатие — вставить результат в дисплей
+            //нажатие
             item.addMouseListener(new MouseAdapter() {
                 @Override public void mouseClicked(MouseEvent ev) {
                     displayLabel.setText(e.getResult());
@@ -474,10 +472,7 @@ public class CalculatorFrame extends JFrame {
         historyListPanel.revalidate();
         historyListPanel.repaint();
     }
-
-    // ═════════════════════════════════════════════════════════════════════════
-    //  КОНВЕРТЕР
-    // ═════════════════════════════════════════════════════════════════════════
+    //КОНВЕРТ
     private void updateConvUnits() {
         int cat = convCategoryBox.getSelectedIndex();
         String[] units = (cat == 0) ? UnitConverter.LENGTH_UNITS : UnitConverter.WEIGHT_UNITS;
@@ -499,9 +494,7 @@ public class CalculatorFrame extends JFrame {
         }
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
-    //  ФАБРИКИ КОМПОНЕНТОВ
-    // ═════════════════════════════════════════════════════════════════════════
+    //КОМПОНЕНТЫ
     private Color classifyBtn(String lbl) {
         return switch (lbl) {
             case "=" -> BG_BTN_EQ;
@@ -510,7 +503,6 @@ public class CalculatorFrame extends JFrame {
             default  -> BG_BTN;
         };
     }
-
     private JButton makeBtn(String label, Color bg) {
         JButton btn = new JButton(label) {
             @Override protected void paintComponent(Graphics g) {
