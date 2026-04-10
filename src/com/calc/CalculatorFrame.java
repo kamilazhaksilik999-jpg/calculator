@@ -564,7 +564,7 @@ public class CalculatorFrame extends JFrame {
             }
         });
     }
-
+//для пуша
     private JLabel sectionLabel(String text) {
         JLabel l = new JLabel(text.toUpperCase());
         l.setFont(fontLabel);
